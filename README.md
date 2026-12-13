@@ -15,7 +15,7 @@ Model: Qwen2.5-Coder-1.5B-Instruct (Q4_K_M, Apache-2.0) with llama.cpp on 2 CPU 
 
 | Same 1,034 questions | Correct on the first attempt | Correct after one repair | SQL that ran | Time to first query |
 |---|---|---|---|---|
-| English | 63.4% | **64.4%** | 85.2% | 3.1 s (p95 6.2 s)¹ |
+| English | 63.3% | **64.4%** | 85.2% | 3.1 s (p95 6.2 s)¹ |
 | Spanish | 53.4% | **54.7%** | 81.9% | 3.2 s (p95 6.2 s)¹ |
 
 ¹ Questions are grouped by database so the schema part of the prompt is processed once per database, as a service with a warm cache would do.
