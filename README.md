@@ -104,7 +104,7 @@ text2sql-eval guard                   # results/guard_false_refusals.json
 text2sql-eval safety                  # results/safety_qwen2.5-coder-1.5b.json
 text2sql-eval report                  # results/metrics.json and CSV files
 text2sql-eval plot                    # assets/text2sql_overview.png
-pytest -q                             # 31 tests, no model or download needed
+pytest -q                             # 32 tests, no model or download needed
 ```
 
 Or with Docker: `docker build -t text2sql-eval . && docker run -p 8000:8000 text2sql-eval` (downloads on first start).

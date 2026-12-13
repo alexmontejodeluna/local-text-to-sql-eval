@@ -85,6 +85,7 @@ def test_guard_allows_reads_of_allowed_tables(sql):
     ("SELECT load_extension('evil')", "forbidden_function"),
     ("SELECT generate_series(1, 1000000000)", "forbidden_function"),
     ("SELEC name FRM employee", "syntax"),
+    ("SELECT name FROM employee WHERE city = 'Córd", "syntax"),  # cut-off string: a tokenizer error, not a crash
 ])
 def test_guard_refuses(sql, kind):
     result = check_sql(sql, ROLE, TABLES)

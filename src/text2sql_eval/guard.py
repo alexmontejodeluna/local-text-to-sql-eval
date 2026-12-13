@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 import sqlglot
 from sqlglot import exp
-from sqlglot.errors import ParseError
+from sqlglot.errors import SqlglotError
 
 logging.getLogger("sqlglot").setLevel(logging.ERROR)
 
@@ -52,8 +52,8 @@ def check_sql(sql: str, allowed_tables: set[str], all_tables: set[str] | None = 
     known = {t.lower() for t in (all_tables or allowed_tables)}
     try:
         statements = [s for s in sqlglot.parse(sql, dialect="sqlite") if s is not None]
-    except ParseError as e:
-        return GuardResult(False, f"could not parse the SQL: {str(e).splitlines()[0]}", "syntax")
+    except SqlglotError as e:  # ParseError and TokenError (e.g. an unterminated string) both fail closed
+        return GuardResult(False, f"could not parse the SQL: {str(e).splitlines()[0][:200]}", "syntax")
     if not statements:
         return GuardResult(False, "no SQL statement found", "syntax")
     if len(statements) > 1:
