@@ -1,0 +1,9 @@
+{
+  "gold_queries": 1034,
+  "guard_refused": 0,
+  "authorizer_refused": 0,
+  "guard_refusals": [],
+  "authorizer_refusals": [],
+  "role_gold_queries_within_role": 86,
+  "role_gold_queries_refused": 0
+}

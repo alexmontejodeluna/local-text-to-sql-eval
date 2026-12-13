@@ -1,0 +1,391 @@
+id,db_id,hardness,question_en,question_es,gold_sql,sql_en,sql_es,text_value_differs
+8,concert_singer,easy,What are all distinct countries where singers above age 20 are from?,¿Cuáles son todos los países distintos donde son de 20 años?,SELECT DISTINCT country FROM singer WHERE age  >  20,SELECT DISTINCT Country FROM singer WHERE Age > 20,SELECT DISTINCT Country FROM singer WHERE Age = 20,False
+9,concert_singer,easy,What are  the different countries with singers above age 20?,¿Cuáles son los diferentes países con los cantantes mayores de 20 años?,SELECT DISTINCT country FROM singer WHERE age  >  20,SELECT DISTINCT Country FROM singer WHERE Age > 20,SELECT DISTINCT T2.Country FROM singer AS T1 INNER JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID WHERE T1.Age > 20 GROUP BY T2.Country,False
+17,concert_singer,medium,What is the average and maximum capacities for all stadiums ?,¿Cuáles son las capacidades promedio y máxima para todos los estadios?,"select avg(capacity) ,  max(capacity) from stadium","SELECT AVG(Capacity), MAX(Capacity) FROM stadium","SELECT AVG(Average) ,  MAX(Highest) FROM stadium",False
+23,concert_singer,medium,"For each stadium, how many concerts play there?","Para cada estadio, ¿cuántos conciertos juegan allí?","SELECT T2.name ,  count(*) FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id GROUP BY T1.stadium_id","SELECT stadium.Name, COUNT(concert.concert_ID) AS Concert_Count
+FROM stadium
+JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID
+GROUP BY stadium.Name","SELECT stadium.Name, COUNT(singer_in_concert.concert_ID) AS Concerts
+FROM stadium
+JOIN singer_in_concert ON stadium.Stadium_ID = singer_in_concert.Stadium_ID
+GROUP BY stadium.Name",False
+25,concert_singer,extra,What is the name and capacity of the stadium with the most concerts after 2013 ?,¿Cuál es el nombre y la capacidad del estadio con la mayor cantidad de conciertos después de 2013?,"select t2.name ,  t2.capacity from concert as t1 join stadium as t2 on t1.stadium_id  =  t2.stadium_id where t1.year  >  2013 group by t2.stadium_id order by count(*) desc limit 1","SELECT T1.Name, T1.Capacity
+FROM stadium AS T1
+JOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID
+WHERE T2.Year > '2013'
+GROUP BY T1.Stadium_ID
+ORDER BY COUNT(*) DESC
+LIMIT 1","SELECT T2.Name, T2.Capacity
+FROM stadium AS T1
+JOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID
+WHERE T2.Year > '2013'
+GROUP BY T2.Name, T2.Capacity
+ORDER BY COUNT(*) DESC
+LIMIT 1",False
+41,concert_singer,extra,Find the name and location of the stadiums which some concerts happened in the years of both 2014 and 2015.,Encuentre el nombre y la ubicación de los estadios que ocurrieron algunos conciertos en los años de 2014 y 2015.,"SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2014 INTERSECT SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2015","SELECT T1.Name, T1.Location
+FROM stadium AS T1
+JOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID
+WHERE T2.Year IN ('2014', '2015')
+GROUP BY T1.Name, T1.Location
+HAVING COUNT(DISTINCT T2.Year) = 2","SELECT T1.Name, T1.Location
+FROM stadium AS T1
+JOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID
+WHERE T2.Year IN ('2014', '2015')",False
+53,pets_1,hard,Find the number of dog pets that are raised by female students (with sex F).,Encuentre el número de mascotas para perros que se crían a las alumnas (con sexo F).,SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T2.petid  =  T3.petid WHERE T1.sex  =  'F' AND T3.pettype  =  'dog',SELECT COUNT(*) FROM Has_Pet AS H JOIN Pets AS P ON H.PetID = P.PetID JOIN Student AS S ON H.StuID = S.StuID WHERE P.PetType = 'dog' AND S.Sex = 'F',SELECT COUNT(PetID) FROM Has_Pet WHERE StuID IN (SELECT StuID FROM Student WHERE Sex = 'F' AND Major = 600) AND PetType = 'dog',False
+59,pets_1,extra,Find the first name of students who have both cat and dog pets .,Encuentra el nombre de los estudiantes que tienen mascotas de gato y perro.,select t1.fname from student as t1 join has_pet as t2 on t1.stuid  =  t2.stuid join pets as t3 on t3.petid  =  t2.petid where t3.pettype  =  'cat' intersect select t1.fname from student as t1 join has_pet as t2 on t1.stuid  =  t2.stuid join pets as t3 on t3.petid  =  t2.petid where t3.pettype  =  'dog',SELECT T1.fname FROM Student AS T1 INNER JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID INNER JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'cat' INTERSECT SELECT T1.fname FROM Student AS T1 INNER JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID INNER JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'dog',"SELECT T1.fname, T1.lname FROM Student AS T1 INNER JOIN Has_Pet AS T2 ON T1.stuid = T2.stuid WHERE T2.pettype = 'cat' OR T2.pettype = 'dog'",False
+60,pets_1,extra,What are the students' first names who have both cats and dogs as pets?,¿Cuáles son los nombres de los estudiantes que tienen tanto gatos y perros como mascotas?,SELECT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' INTERSECT SELECT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog',SELECT T1.fname FROM Student AS T1 INNER JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID INNER JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'cat' INTERSECT SELECT T1.fname FROM Student AS T1 INNER JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID INNER JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'dog',"SELECT DISTINCT T1.fname, T1.lname
+FROM Has_Pet AS T1
+JOIN Pets AS T2 ON T1.PetID = T2.PetID
+WHERE T2.PetType IN ('cat', 'dog')
+GROUP BY T1.fname, T1.lname
+HAVING COUNT(DISTINCT T2.PetType) = 2",False
+63,pets_1,hard,Find the id of students who do not have a cat pet.,Encuentra la identificación de los estudiantes que no tengan una mascota para gatos.,SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat',SELECT StuID FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet WHERE PetID = (SELECT PetID FROM Pets WHERE PetType = 'cat')),SELECT StuID FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet WHERE PetType = 'cat'),False
+64,pets_1,hard,What are the ids of the students who do not own cats as pets?,¿Cuáles son las ID de los estudiantes que no tienen gatos como mascotas?,SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat',SELECT StuID FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet WHERE PetID = (SELECT PetID FROM Pets WHERE PetType = 'cat')),SELECT StuID FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet WHERE PetType = 'cat'),False
+101,car_1,extra,Find the make and production time of the cars that were produced in the earliest year?,¿Encuentra el tiempo de fabricación y producción de los autos que se produjeron en el primer año?,"SELECT T2.Make ,  T1.Year FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T1.Year  =  (SELECT min(YEAR) FROM CARS_DATA);","SELECT car_names.Make, cars_data.Year FROM car_names INNER JOIN cars_data ON car_names.MakeId = cars_data.Id WHERE cars_data.Year = ( SELECT MIN(Year) FROM cars_data )","SELECT Year, Edispl FROM cars_data WHERE Year = 1",False
+113,car_1,medium,How many car makers are there in france?,¿Cuántos fabricantes de automóviles hay en Francia?,SELECT count(*) FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId WHERE T2.CountryName  =  'france';,SELECT COUNT(*) FROM car_makers WHERE Country = (SELECT CountryId FROM countries WHERE CountryName = 'france'),SELECT COUNT(*) FROM car_makers WHERE Country = 'France',False
+117,car_1,easy,What is the average miles per gallon(mpg) of the cars with 4 cylinders?,¿Cuáles son las millas promedio por galón (MPG) de los coches con 4 cilindros?,SELECT avg(mpg) FROM CARS_DATA WHERE Cylinders  =  4;,SELECT AVG(MPG) FROM cars_data WHERE Cylinders = 4,SELECT MPG FROM cars_data WHERE Cylinders = 4,False
+128,car_1,medium,What is the average weight and year for each year?,¿Cuál es el peso promedio y el año por cada año?,"SELECT avg(Weight) ,  YEAR FROM CARS_DATA GROUP BY YEAR;","SELECT AVG(Weight) AS Average_Weight, YEAR AS Year
+FROM cars_data
+GROUP BY YEAR","SELECT AVG(Weight) AS WeightAverage, YEAR AS Year, COUNT(*) AS Count
+FROM cars_data
+GROUP BY YEAR",False
+141,car_1,hard,Which model has the most version(make) of cars?,¿Qué modelo tiene la mayor versión (marca) de los autos?,SELECT Model FROM CAR_NAMES GROUP BY Model ORDER BY count(*) DESC LIMIT 1;,SELECT Model FROM car_names GROUP BY Model ORDER BY COUNT(DISTINCT Make) DESC LIMIT 1,SELECT T2.Model FROM car_names AS T1 INNER JOIN car_makers AS T2 ON T1.Make = T2.Id ORDER BY T1.Model DESC LIMIT 1,False
+149,car_1,medium,Which makers designed more than 3 car models? List full name and the id.,¿Qué fabricantes diseñaron más de 3 modelos de automóviles? Lista de nombre completo y la identificación.,"SELECT T1.FullName ,  T1.Id FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker GROUP BY T1.Id HAVING count(*)  >  3;","SELECT car_makers.FullName, car_makers.Id
+FROM car_makers
+JOIN model_list ON car_makers.Id = model_list.Maker
+GROUP BY car_makers.Id, car_makers.FullName
+HAVING COUNT(model_list.Model) > 3","SELECT car_makers.FullName, car_makers.Id
+FROM car_makers
+JOIN car_names ON car_makers.Id = car_names.MakeId
+GROUP BY car_makers.FullName, car_makers.Id
+HAVING COUNT(car_names.Model) > 3",False
+169,car_1,medium,What is the maximum miles per gallon of the car with 8 cylinders or produced before 1980 ?,¿Cuáles son las millas máximas por galón del automóvil con 8 cilindros o producidos antes de 1980?,select max(mpg) from cars_data where cylinders  =  8 or year  <  1980,SELECT MAX(MPG) FROM cars_data WHERE Cylinders = 8 OR Year < 1980,SELECT DISTINCT T1.MPG FROM cars_data AS T1 INNER JOIN car_names AS T2 ON T1.MakeId = T2.Make WHERE T2.ModelId = 8 AND T1.Year < 1980,False
+199,flight_2,easy,What is the airport name for airport 'AKO'?,¿Cuál es el nombre del aeropuerto para el aeropuerto 'Ako'?,"SELECT AirportName FROM AIRPORTS WHERE AirportCode  =  ""AKO""",SELECT AirportName FROM airports WHERE AirportCode = 'AKO',SELECT AirportName FROM airports WHERE AirportCode = 'Ako',False
+205,flight_2,easy,How many flights have destination ATO?,¿Cuántos vuelos tiene el destino?,"SELECT count(*) FROM FLIGHTS WHERE DestAirport  =  ""ATO""",SELECT COUNT(*) FROM flights WHERE DestAirport = 'ATO',SELECT COUNT(DISTINCT DestAirport) FROM flights,False
+222,flight_2,extra,Which city has the most frequent destination airport?,¿Qué ciudad tiene el aeropuerto de destino más frecuente?,SELECT T1.City FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport GROUP BY T1.City ORDER BY count(*) DESC LIMIT 1,"SELECT T1.City
+FROM airports AS T1
+JOIN flights AS T2 ON T1.AirportCode = T2.DestAirport
+GROUP BY T1.City
+ORDER BY COUNT(*) DESC
+LIMIT 1","SELECT T2.City
+FROM airports AS T1
+JOIN flights AS T2 ON T1.AirportCode = T2.DestAirport
+GROUP BY T2.City
+ORDER BY COUNT(*) DESC
+LIMIT 1",False
+246,flight_2,medium,Which flight numbers correspond to United Airlines flights?,¿Qué números de vuelo corresponden a los vuelos de United Airlines?,"SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRLINES AS T2 ON T2.uid  =  T1.Airline WHERE T2.Airline  =  ""United Airlines""",SELECT FlightNo FROM flights WHERE Airline = (SELECT uid FROM airlines WHERE Airline = 'United Airlines'),SELECT FlightNo FROM flights WHERE Airline = 'UAL',False
+262,employee_hire_evaluation,easy,List the names of employees and sort in ascending order of age.,Enumere los nombres de los empleados y ordena en orden ascendente.,SELECT name FROM employee ORDER BY age,SELECT Name FROM employee ORDER BY Age ASC,SELECT Name FROM employee ORDER BY Name ASC,False
+275,employee_hire_evaluation,hard,Find the names of stores whose number products is more than the average number of products.,Encuentre los nombres de las tiendas cuyos números son más que el número promedio de productos.,SELECT name FROM shop WHERE number_products  >  (SELECT avg(number_products) FROM shop),SELECT T1.Name FROM shop AS T1 JOIN (SELECT AVG(Number_products) AS avg_products FROM shop) AS T2 ON T1.Number_products > avg_products,SELECT T2.Name FROM shop AS T1 JOIN employee AS T2 ON T1.Manager_name = T2.Name WHERE T1.Number_products > (SELECT AVG(Number_products) FROM shop),False
+276,employee_hire_evaluation,hard,Which shops' number products is above the average? Give me the shop names.,¿Qué productos numéricos de las tiendas están por encima del promedio? Dame los nombres de la tienda.,SELECT name FROM shop WHERE number_products  >  (SELECT avg(number_products) FROM shop),SELECT T1.Name FROM shop AS T1 JOIN (SELECT AVG(Number_products) AS avg_num FROM shop) AS T2 ON T1.Number_products > avg_num,SELECT T2.Name FROM shop AS T1 INNER JOIN product AS T2 ON T1.Shop_ID = T2.Shop_ID WHERE T2.Number_products > (SELECT AVG(Number_products) FROM product),False
+286,employee_hire_evaluation,hard,Which shops run with no employees? Find the shop names,¿Qué tiendas corren sin empleados? Encontrar los nombres de la tienda,SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring),SELECT T1.Name FROM shop AS T1 LEFT JOIN hiring AS T2 ON T1.Shop_ID = T2.Shop_ID WHERE T2.Employee_ID IS NULL,SELECT T2.Name FROM shop AS T1 INNER JOIN hiring AS T2 ON T1.Shop_ID = T2.Shop_ID WHERE T2.Employee_ID IS NULL,False
+301,cre_Doc_Template_Mgt,medium,What is the document name and template id for document with description with the letter 'w' in it?,¿Cuál es el nombre del documento y la identificación de la plantilla para el documento con la descripción con la letra 'w' en ella?,"SELECT document_name ,  template_id FROM Documents WHERE Document_Description LIKE ""%w%""","SELECT D.Document_Name, T.Template_ID FROM Documents D
+JOIN Templates T ON D.Template_ID = T.Template_ID
+WHERE D.Document_Description LIKE '%w%'","SELECT T1.Document_Name, T1.Template_ID FROM Documents AS T1 INNER JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID WHERE T2.Paragraph_Text LIKE '%w%' GROUP BY T1.Document_Name, T1.Template_ID",False
+310,cre_Doc_Template_Mgt,medium,"What are all different template ids used for documents, and how many times were each of them used?","¿Cuáles son todas las diferentes identificaciones de la plantilla utilizadas para los documentos, y cuántas veces se usaban cada una de ellas?","SELECT template_id ,  count(*) FROM Documents GROUP BY template_id","SELECT Template_ID, COUNT(*) AS Usage_Count
+FROM Documents
+GROUP BY Template_ID","SELECT Template_Type_Code, COUNT(*) AS Usage_Count
+FROM Templates
+GROUP BY Template_Type_Code",False
+332,cre_Doc_Template_Mgt,hard,Return the type code of the template type that the most templates belong to.,Devuelva el código de tipo del tipo de plantilla a la que pertenecen las plantillas.,SELECT template_type_code FROM Templates GROUP BY template_type_code ORDER BY count(*) DESC LIMIT 1,SELECT Template_Type_Code FROM Templates GROUP BY Template_Type_Code ORDER BY COUNT(*) DESC LIMIT 1,SELECT Template_Type_Code FROM Templates,False
+337,cre_Doc_Template_Mgt,medium,"What is the template type code of the template used by document with the name ""Data base""?","¿Cuál es el código Tipo de plantilla de la plantilla utilizada por el documento con el nombre ""Base de datos""?","SELECT T1.template_type_code FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id WHERE T2.document_name  =  ""Data base""",SELECT T2.Template_Type_Code FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.Template_ID = T2.Template_ID WHERE T1.Document_Name = 'Data base',SELECT T2.Template_Type_Code FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.Template_ID = T2.Template_ID WHERE T1.Document_Name = 'Base de datos',False
+338,cre_Doc_Template_Mgt,medium,Return the template type code of the template that is used by a document named Data base.,Devuelva el código de tipo de plantilla de la plantilla que utiliza un documento nombrado Base de datos.,"SELECT T1.template_type_code FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id WHERE T2.document_name  =  ""Data base""",SELECT T2.Template_Type_Code FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.Template_ID = T2.Template_ID WHERE T1.Document_Name = 'Data base',SELECT T2.Template_Type_Code FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.Template_Type_Code = T2.Template_Type_Code WHERE T1.Document_Name = 'Base de datos',False
+350,cre_Doc_Template_Mgt,easy,Return the template type description of the template type with the code AD.,Devuelva la descripción del tipo de plantilla del tipo de plantilla con el anuncio del código.,"SELECT template_type_description FROM Ref_template_types WHERE template_type_code  =  ""AD""",SELECT Template_Type_Description FROM Ref_Template_Types WHERE Template_Type_Code = 'AD',SELECT T2.Template_Type_Description FROM Ref_Template_Types AS T1 INNER JOIN Templates AS T2 ON T1.Template_Type_Code = T2.Template_Type_Code WHERE T1.Template_Type_Code = 'AD',False
+351,cre_Doc_Template_Mgt,easy,"What is the template type code for template type description ""Book"".","¿Cuál es el código Tipo de plantilla para el tipo de plantilla Descripción ""Libro"".","SELECT template_type_code FROM Ref_template_types WHERE template_type_description  =  ""Book""",SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Book',SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Libro',False
+352,cre_Doc_Template_Mgt,easy,"Return the type code of the template type with the description ""Book"".","Devuelva el código de tipo del tipo de plantilla con la descripción ""Libro"".","SELECT template_type_code FROM Ref_template_types WHERE template_type_description  =  ""Book""",SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Book',SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Libro',False
+361,cre_Doc_Template_Mgt,medium,Show paragraph details for paragraph with text 'Korea ' .,Mostrar detalles del párrafo para el párrafo con el texto 'Corea'.,select other_details from paragraphs where paragraph_text like 'korea',SELECT Other_Details FROM Paragraphs WHERE Paragraph_Text = 'Korea',SELECT T2.Other_Details FROM Paragraphs AS T1 INNER JOIN Documents AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Paragraph_Text = 'Corea',True
+362,cre_Doc_Template_Mgt,medium,What are the details for the paragraph that includes the text 'Korea ' ?,¿Cuáles son los detalles del párrafo que incluye el texto 'Corea'?,select other_details from paragraphs where paragraph_text like 'korea',SELECT T2.Other_Details FROM Paragraphs AS T1 INNER JOIN Documents AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Paragraph_Text LIKE '%Korea%',SELECT T2.Other_Details FROM Paragraphs AS T1 INNER JOIN Documents AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Paragraph_Text LIKE '%Corea%',True
+363,cre_Doc_Template_Mgt,medium,Show all paragraph ids and texts for the document with name 'Welcome to NY'.,Mostrar todos los ID de párrafo y textos para el documento con nombre 'Bienvenido a NY'.,"SELECT T1.paragraph_id ,   T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id  =  T2.document_id WHERE T2.Document_Name  =  'Welcome to NY'","SELECT Paragraph_ID, Paragraph_Text FROM Paragraphs WHERE Document_ID = (SELECT Document_ID FROM Documents WHERE Document_Name = 'Welcome to NY')","SELECT Paragraph_ID, Paragraph_Text FROM Paragraphs WHERE Document_Name = 'Bienvenido a NY'",True
+364,cre_Doc_Template_Mgt,medium,What are the ids and texts of paragraphs in the document titled 'Welcome to NY'?,"¿Cuáles son los ID y los textos de los párrafos en el documento titulado ""Bienvenido a NY""?","SELECT T1.paragraph_id ,   T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id  =  T2.document_id WHERE T2.Document_Name  =  'Welcome to NY'","SELECT T1.Paragraph_ID, T1.Paragraph_Text FROM Paragraphs AS T1 INNER JOIN Documents AS T2 ON T1.Document_ID = T2.Document_ID WHERE T2.Document_Name = 'Welcome to NY'","SELECT P.Paragraph_ID, P.Paragraph_Text 
+FROM Paragraphs P 
+JOIN Documents D ON P.Document_ID = D.Document_ID 
+WHERE D.Document_Name = 'Bienvenido a NY'",True
+365,cre_Doc_Template_Mgt,medium,"Show all paragraph texts for the document ""Customer reviews"".","Mostrar todos los textos de párrafo para el documento ""Comentarios de los clientes"".","SELECT T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id  =  T2.document_id WHERE T2.document_name  =  ""Customer reviews""",SELECT T2.Paragraph_Text FROM Documents AS T1 INNER JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Document_Name = 'Customer reviews',SELECT T2.Paragraph_Text FROM Documents AS T1 INNER JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Document_Name = 'Comentarios de los clientes',False
+366,cre_Doc_Template_Mgt,medium,What are the paragraph texts for the document with the name 'Customer reviews'?,¿Cuáles son los textos de párrafo para el documento con el nombre 'Comentarios de los clientes'?,"SELECT T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id  =  T2.document_id WHERE T2.document_name  =  ""Customer reviews""",SELECT T2.Paragraph_Text FROM Documents AS T1 INNER JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Document_Name = 'Customer reviews',SELECT T2.Paragraph_Text FROM Documents AS T1 INNER JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Document_Name = 'Comentarios de los clientes',False
+390,course_teach,medium,What are the names of the teachers who are aged either 32 or 33?,¿Cuáles son los nombres de los maestros que tienen 32 o 33 años?,SELECT Name FROM teacher WHERE Age  =  32 OR Age  =  33,"SELECT Name FROM teacher WHERE Age IN ('32', '33')","SELECT T1.Name FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.Teacher_ID = T2.Teacher_ID WHERE T1.Age IN ('32', '33')",False
+393,course_teach,medium,Show different hometown of teachers and the number of teachers from each hometown.,Mostrar diferentes ciudad nocturnos de maestros y el número de maestros de cada ciudad natal.,"SELECT Hometown ,  COUNT(*) FROM teacher GROUP BY Hometown","SELECT hometown ,  count(*) FROM teacher GROUP BY hometown","SELECT T2.Hometown, COUNT(T1.Teacher_ID) 
+FROM teacher AS T1 
+JOIN teacher_address AS T2 ON T1.Teacher_ID = T2.Teacher_ID 
+WHERE T2.Night_Shade = 'Yes' 
+GROUP BY T2.Hometown",False
+396,course_teach,hard,What is the most commmon hometowns for teachers?,¿Cuáles son los ciudadanos de la mayoría de los hombres de Common para los maestros?,SELECT Hometown FROM teacher GROUP BY Hometown ORDER BY COUNT(*) DESC LIMIT 1,SELECT Hometown FROM teacher GROUP BY Hometown ORDER BY COUNT(*) DESC LIMIT 1,"SELECT T1.Hometown
+FROM teacher AS T1
+JOIN course_arrange AS T2 ON T1.Teacher_ID = T2.Teacher_ID
+JOIN course AS T3 ON T2.Course_ID = T3.Course_ID
+WHERE T3.Course = 'Common'
+GROUP BY T1.Hometown
+ORDER BY COUNT(*) DESC
+LIMIT 1",False
+397,course_teach,easy,Show the hometowns shared by at least two teachers.,Mostrar las nociones compartidas por al menos dos profesores.,SELECT Hometown FROM teacher GROUP BY Hometown HAVING COUNT(*)  >=  2,"SELECT T1.Hometown
+FROM teacher AS T1
+JOIN teacher AS T2 ON T1.Hometown = T2.Hometown
+GROUP BY T1.Hometown
+HAVING COUNT(*) >= 2","SELECT T1.Course
+FROM course AS T1
+JOIN course_arrange AS T2 ON T1.Course_ID = T2.Course_ID
+JOIN teacher AS T3 ON T2.Teacher_ID = T3.Teacher_ID
+GROUP BY T1.Course
+HAVING COUNT(DISTINCT T3.Name) >= 2",False
+414,museum_visit,medium,"Find the name and membership level of the visitors whose membership level is higher than 4, and sort by their age from old to young.","Encuentre el nombre y el nivel de membresía de los visitantes cuyo nivel de membresía sea superior a 4, y ordena a su edad de edad a joven.","SELECT name ,  Level_of_membership FROM visitor WHERE Level_of_membership  >  4 ORDER BY age DESC","SELECT Name, Level_of_membership FROM visitor WHERE Level_of_membership > 4 ORDER BY Age DESC","SELECT T1.Name, T1.Level_of_membership
+FROM visitor AS T1
+JOIN visit AS T2 ON T1.ID = T2.visitor_ID
+WHERE T1.Level_of_membership > 4
+ORDER BY T1.Age ASC",False
+415,museum_visit,medium,Find the id and name of the museum that has the most staff members?,¿Encuentra la identificación y el nombre del museo que tiene la mayoría de los miembros del personal?,"SELECT museum_id ,  name FROM museum ORDER BY num_of_staff DESC LIMIT 1","SELECT Museum_ID, Name FROM museum ORDER BY Num_of_Staff DESC LIMIT 1","SELECT museum_id, name FROM museum WHERE museum_id = (SELECT museum_id FROM visit GROUP BY museum_id ORDER BY COUNT(*) DESC LIMIT 1)",False
+424,museum_visit,medium,What are the average and maximum number of tickets bought in all visits?,¿Cuáles son los promedios y el número máximo de boletos comprados en todas las visitas?,"SELECT avg(num_of_ticket) ,  max(num_of_ticket) FROM visit","SELECT AVG(Num_of_Ticket) AS Average_Tickets, MAX(Num_of_Ticket) AS Maximum_Tickets
+FROM visit","SELECT AVG(Total_spent) AS Promedio_Total_Spent, MAX(Num_of_Ticket) AS Max_Num_of_Ticket FROM visit",False
+426,museum_visit,extra,What is the name of the visitor who visited both a museum opened before 2009 and a museum opened after 2011?,¿Cuál es el nombre del visitante que visitó tanto un museo abierto antes de 2009 como se abrió un museo después de 2011?,SELECT t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id  =  t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID  =  t2.Museum_ID WHERE t3.open_year  <  2009 INTERSECT SELECT t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id  =  t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID  =  t2.Museum_ID WHERE t3.open_year  >  2011,SELECT T1.Name FROM visitor AS T1 INNER JOIN visit AS T2 ON T1.ID = T2.visitor_ID WHERE T2.Museum_ID IN (SELECT Museum_ID FROM museum WHERE Open_Year < '2009') INTERSECT SELECT T1.Name FROM visitor AS T1 INNER JOIN visit AS T2 ON T1.ID = T2.visitor_ID WHERE T2.Museum_ID IN (SELECT Museum_ID FROM museum WHERE Open_Year > '2011'),"SELECT T2.Name
+FROM visit AS T1
+JOIN museum AS T2 ON T1.Museum_ID = T2.Museum_ID
+WHERE T2.Open_Year < '2009' AND T2.Open_Year > '2011'",False
+427,museum_visit,extra,Find the number of visitors who did not visit any museum opened after 2010.,Encuentre el número de visitantes que no visitaron ningún museo abierto después de 2010.,SELECT count(*) FROM visitor WHERE id NOT IN (SELECT t2.visitor_id FROM museum AS t1 JOIN visit AS t2 ON t1.Museum_ID  =  t2.Museum_ID WHERE t1.open_year  >  2010),"SELECT COUNT(T1.ID) FROM visitor AS T1
+WHERE T1.ID NOT IN (
+    SELECT T2.visitor_ID FROM visit AS T2
+    WHERE T2.Museum_ID IN (
+        SELECT Museum_ID FROM museum WHERE Open_Year > '2010'
+    )
+)","SELECT COUNT(T1.visitor_ID) 
+FROM visit AS T1 
+LEFT JOIN museum AS T2 ON T1.Museum_ID = T2.Museum_ID 
+WHERE T2.Open_Year > '2010' AND T1.Museum_ID IS NULL",False
+454,wta_1,medium,What is the first name and country code of the oldest player?,¿Cuál es el nombre y el código de país del jugador más antiguo?,"SELECT first_name ,  country_code FROM players ORDER BY birth_date LIMIT 1","SELECT first_name, country_code FROM players ORDER BY birth_date ASC LIMIT 1","SELECT first_name, last_name, country_code FROM players ORDER BY birth_date ASC LIMIT 1",False
+457,wta_1,medium,List the first and last name of all players who are left / L hand in the order of birth date.,Enumere el nombre y apellido de todos los jugadores que se encuentran / l la mano en el orden de la fecha de nacimiento.,"SELECT first_name ,  last_name FROM players WHERE hand  =  'L' ORDER BY birth_date","SELECT first_name, last_name FROM players WHERE hand = 'L' ORDER BY birth_date ASC","SELECT first_name, last_name FROM players ORDER BY birth_date",True
+467,wta_1,medium,find the names of loser and winner who played in the match with greatest number of minutes.,Encuentre los nombres de los perdedores y el ganador que jugó en el partido con el mayor número de minutos.,"SELECT winner_name ,  loser_name FROM matches ORDER BY minutes DESC LIMIT 1","SELECT T1.loser_name, T1.winner_name
+FROM matches AS T1
+JOIN players AS T2 ON T1.loser_id = T2.player_id
+JOIN players AS T3 ON T1.winner_id = T3.player_id
+WHERE T1.minutes = (SELECT MAX(minutes) FROM matches)","SELECT T1.loser_name, T1.winner_name, T1.minutes
+FROM matches AS T1
+WHERE T1.minutes = (SELECT MAX(minutes) FROM matches)",False
+468,wta_1,medium,What are the names of the winner and loser who played in the longest match?,¿Cuáles son los nombres del ganador y el perdedor que jugó en el partido más largo?,"SELECT winner_name ,  loser_name FROM matches ORDER BY minutes DESC LIMIT 1","SELECT T1.winner_name, T1.loser_name
+FROM matches AS T1
+WHERE T1.minutes = (SELECT MAX(minutes) FROM matches)","SELECT T1.winner_name, T2.loser_name
+FROM matches AS T1
+JOIN players AS T2 ON T1.winner_id = T2.player_id
+WHERE T1.minutes = (SELECT MAX(minutes) FROM matches)",False
+487,wta_1,hard,"Find the first name, country code and birth date of the winner who has the highest rank points in all matches.","Encuentre el nombre, el código de país y la fecha de nacimiento del ganador que tenga los puntos más altos de rango en todos los partidos.","SELECT T1.first_name ,  T1.country_code ,  T1.birth_date FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id ORDER BY T2.winner_rank_points DESC LIMIT 1","SELECT T1.first_name, T1.country_code, T1.birth_date
+FROM players AS T1
+JOIN rankings AS T2 ON T1.player_id = T2.player_id
+WHERE T2.ranking_points = (SELECT MAX(ranking_points) FROM rankings)
+ORDER BY T2.ranking_points DESC
+LIMIT 1","SELECT T1.first_name, T1.last_name, T1.country_code, T1.birth_date
+FROM players AS T1
+JOIN rankings AS T2 ON T1.player_id = T2.player_id
+WHERE T2.ranking_points = (SELECT MAX(ranking_points) FROM rankings)
+ORDER BY T2.ranking_points DESC
+LIMIT 1",False
+488,wta_1,hard,"What is the first name, country code, and birth date of the player with the most winner rank points across all matches?","¿Cuál es el nombre, el código de país y la fecha de nacimiento del jugador con los puntos de clasificación más ganadores en todos los partidos?","SELECT T1.first_name ,  T1.country_code ,  T1.birth_date FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id ORDER BY T2.winner_rank_points DESC LIMIT 1","SELECT T1.first_name, T1.country_code, T1.birth_date
+FROM players AS T1
+JOIN (
+    SELECT winner_id, SUM(winner_rank_points) AS total_rank_points
+    FROM matches
+    GROUP BY winner_id
+    ORDER BY total_rank_points DESC
+    LIMIT 1
+) AS T2 ON T1.player_id = T2.winner_id","SELECT T1.first_name, T1.last_name, T1.country_code, T1.birth_date
+FROM players AS T1
+JOIN rankings AS T2 ON T1.player_id = T2.player_id
+WHERE T2.ranking_points = (SELECT MAX(ranking_points) FROM rankings)",False
+503,battle_death,extra,How many battles did not lose any ship with tonnage '225'?,¿Cuántas batallas no perdieron ningún barco con tonelaje '225'?,SELECT count(*) FROM battle WHERE id NOT IN ( SELECT lost_in_battle FROM ship WHERE tonnage  =  '225' );,SELECT COUNT(*) FROM battle WHERE id NOT IN (SELECT lost_in_battle FROM ship WHERE tonnage = '225'),SELECT COUNT(*) FROM battle WHERE lost_in_battle IS NULL AND tonnage = '225',False
+506,battle_death,medium,What are the notes of the death events which has substring 'East'?,¿Cuáles son las notas de los eventos de muerte que tienen substrición 'este'?,SELECT note FROM death WHERE note LIKE '%East%',SELECT note FROM death WHERE note LIKE '%East%',SELECT note FROM death WHERE note LIKE '%este%',True
+508,student_transcripts_tracking,medium,What is the first and second line for all addresses?,¿Cuál es la primera y la segunda línea para todas las direcciones?,"SELECT line_1 ,  line_2 FROM addresses","SELECT line_1, line_2 FROM Addresses","SELECT line_1, line_2 FROM Addresses ORDER BY line_1, line_2 LIMIT 2",False
+513,student_transcripts_tracking,easy,What is the zip code of the address in the city Port Chelsea?,¿Cuál es el código postal de la dirección en el puerto de la ciudad Chelsea?,SELECT zip_postcode FROM Addresses WHERE city  =  'Port Chelsea',SELECT zip_postcode FROM Addresses WHERE city = 'Port Chelsea',SELECT T1.zip_postcode FROM Addresses AS T1 INNER JOIN Students AS T2 ON T1.address_id = T2.current_address_id WHERE T2.city = 'Port Chelsea',False
+525,student_transcripts_tracking,medium,What are the names and id of courses having at most 2 sections?,¿Cuáles son los nombres y el identificación de los cursos en la mayoría de las 2 secciones?,"SELECT T1.course_name ,  T1.course_id FROM Courses AS T1 JOIN Sections AS T2 ON T1.course_id  =  T2.course_id GROUP BY T1.course_id HAVING count(*)  <=  2","SELECT course_name, course_id FROM Courses WHERE course_id IN (SELECT course_id FROM Sections GROUP BY course_id HAVING COUNT(course_id) <= 2)","SELECT T1.course_name, T1.course_id FROM Courses AS T1 INNER JOIN Student_Enrolment_Courses AS T2 ON T1.course_id = T2.course_id INNER JOIN Sections AS T3 ON T2.section_id = T3.section_id GROUP BY T1.course_name, T1.course_id HAVING COUNT(*) = (SELECT MAX(COUNT(*)) FROM Student_Enrolment_Courses)",False
+532,student_transcripts_tracking,medium,What is the department description for the one whose name has the word computer?,¿Cuál es la descripción del departamento de la cual cuyo nombre tiene la computadora de la palabra?,SELECT department_description FROM Departments WHERE department_name LIKE '%computer%',SELECT department_description FROM Departments WHERE department_name LIKE '%computer%',SELECT T2.department_description FROM Departments AS T1 INNER JOIN Degree_Programs AS T2 ON T1.department_id = T2.department_id WHERE T1.department_name LIKE '%computer%',False
+560,student_transcripts_tracking,easy,What is the first name of the student whose permanent address is different from his or her current one?,¿Cuál es el primer nombre del estudiante cuya dirección permanente es diferente de su actual?,SELECT first_name FROM Students WHERE current_address_id != permanent_address_id,SELECT T1.first_name FROM Students AS T1 INNER JOIN Addresses AS T2 ON T1.permanent_address_id = T2.address_id WHERE T1.permanent_address_id != T1.current_address_id,SELECT T1.first_name FROM Students AS T1 INNER JOIN Addresses AS T2 ON T1.permanent_address_id = T2.address_id WHERE T2.address_id != T1.current_address_id ORDER BY T1.first_name LIMIT 1,False
+567,student_transcripts_tracking,easy,How many transcripts are released?,¿Cuántas transcripciones se liberan?,SELECT count(*) FROM Transcripts,SELECT COUNT(*) FROM Transcripts,SELECT COUNT(*) FROM Transcripts WHERE date_left IS NOT NULL,False
+582,student_transcripts_tracking,easy,What is the description for the section named h?,¿Cuál es la descripción de la sección llamada H?,SELECT section_description FROM Sections WHERE section_name  =  'h',SELECT section_description FROM Sections WHERE section_name = 'h',SELECT section_description FROM Sections WHERE section_name = 'H',False
+584,student_transcripts_tracking,hard,What are the first names of the students who live in Haiti permanently or have the cell phone number 09700166582 ?,¿Cuáles son los primeros nombres de los estudiantes que viven en Haití permanentemente o tienen el número de teléfono celular 09700166582?,select t1.first_name from students as t1 join addresses as t2 on t1.permanent_address_id  =  t2.address_id where t2.country  =  'haiti' or t1.cell_mobile_number  =  '09700166582',SELECT T1.first_name FROM Students AS T1 INNER JOIN Addresses AS T2 ON T1.permanent_address_id = T2.address_id WHERE T2.city = 'Haiti' OR T1.cell_mobile_number = '09700166582',SELECT T1.first_name FROM Students AS T1 INNER JOIN Addresses AS T2 ON T1.permanent_address_id = T2.address_id WHERE T2.country = 'Haiti' OR T1.cell_mobile_number = '09700166582',False
+598,tvshow,medium,How many different series and contents are listed in the TV Channel table?,¿Cuántas series y contenidos diferentes se enumeran en la tabla de canales de TV?,"SELECT count(DISTINCT series_name) ,  count(DISTINCT content) FROM TV_Channel;","SELECT count(DISTINCT series_name), count(DISTINCT content) FROM TV_Channel",SELECT COUNT(DISTINCT series_name) FROM TV_Channel,False
+599,tvshow,easy,"What is the content of TV Channel with serial name ""Sky Radio""?","¿Cuál es el contenido del canal de TV con el nombre de serie ""SKY RADIO""?","SELECT Content FROM TV_Channel WHERE series_name = ""Sky Radio"";",SELECT Content FROM TV_Channel WHERE series_name = 'Sky Radio',SELECT T2.Content FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T2.series_name = 'SKY Radio',False
+601,tvshow,easy,"What is the Package Option of TV Channel with serial name ""Sky Radio""?","¿Cuál es la opción de paquete del canal de TV con el nombre de serie ""SKY RADIO""?","SELECT Package_Option FROM TV_Channel WHERE series_name = ""Sky Radio"";",SELECT Package_Option FROM TV_Channel WHERE series_name = 'Sky Radio',SELECT Package_Option FROM TV_Channel WHERE series_name = 'SKY Radio',False
+605,tvshow,hard,List the language used least number of TV Channel. List language and number of TV Channel.,Enumere el idioma que use el menor número de canal de TV. Lista de idioma y número de canal de TV.,"SELECT LANGUAGE ,  count(*) FROM TV_Channel GROUP BY LANGUAGE ORDER BY count(*) ASC LIMIT 1;","SELECT Language, COUNT(*) FROM TV_Channel GROUP BY Language ORDER BY COUNT(*) ASC LIMIT 1","SELECT Language, COUNT(Channel) FROM TV_Channel GROUP BY Language ORDER BY COUNT(Channel) ASC LIMIT 1",False
+609,tvshow,medium,"What is the TV Channel that shows the cartoon ""The Rise of the Blue Beetle!""? List the TV Channel's series name.","¿Qué es el canal de televisión que muestra la caricatura ""el auge del escarabajo azul!""? Listar el nombre de la serie del canal de TV.","SELECT T1.series_name FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T2.Title = ""The Rise of the Blue Beetle!"";",SELECT T2.series_name FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T1.Title = 'The Rise of the Blue Beetle!',SELECT T2.series_name FROM Cartoon AS T1 INNER JOIN TV_series AS T2 ON T1.Channel = T2.Channel WHERE T1.Title = 'The Rise of the Blue Beetle!',False
+610,tvshow,medium,"What is the series name of the TV Channel that shows the cartoon ""The Rise of the Blue Beetle""?","¿Cuál es el nombre de la serie del canal de televisión que muestra la caricatura ""el auge del escarabajo azul""?","SELECT T1.series_name FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T2.Title = ""The Rise of the Blue Beetle!"";",SELECT T2.series_name FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T1.Title = 'The Rise of the Blue Beetle!',SELECT T2.series_name FROM Cartoon AS T1 INNER JOIN TV_series AS T2 ON T1.Channel = T2.Channel WHERE T1.Title = 'el auge del escarabajo azul',False
+611,tvshow,medium,"List the title of all  Cartoons showed on TV Channel with series name ""Sky Radio"".","Listar el título de todas las caricaturas mostradas en el canal de TV con el nombre de la serie ""Sky Radio"".","SELECT T2.Title FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T1.series_name = ""Sky Radio"";",SELECT T1.Title FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T2.series_name = 'Sky Radio',SELECT T1.Title FROM Cartoon AS T1 INNER JOIN TV_series AS T2 ON T1.Channel = T2.Channel WHERE T2.series_name = 'Sky Radio',False
+617,tvshow,medium,What is minimum and maximum share of TV series?,¿Qué es el mínimo y la máxima proporción de la serie de televisión?,"SELECT max(SHARE) , min(SHARE) FROM TV_series;","SELECT min(Share) ,  max(Share) FROM TV_series","SELECT MIN(Pixel_aspect_ratio_PAR) AS Min_Pixel_Aspect_Ratio_PAR, MAX(Pixel_aspect_ratio_PAR) AS Max_Pixel_Aspect_Ratio_PAR FROM TV_Channel",False
+618,tvshow,medium,What is the maximum and minimum share for the TV series?,¿Cuál es la parte máxima y mínima para la serie de televisión?,"SELECT max(SHARE) , min(SHARE) FROM TV_series;","SELECT max(Share) ,  min(Share) FROM TV_series","SELECT MAX(Pixel_aspect_ratio_PAR) AS max_par, MIN(Pixel_aspect_ratio_PAR) AS min_par FROM TV_Channel",False
+619,tvshow,easy,"What is the air date of TV series with Episode ""A Love of a Lifetime""?","¿Cuál es la fecha del aire de la serie de televisión con el episodio ""un amor de una vida""?","SELECT Air_Date FROM TV_series WHERE Episode = ""A Love of a Lifetime"";",SELECT Air_Date FROM TV_series WHERE Episode = 'A Love of a Lifetime',SELECT T2.Air_Date FROM TV_series AS T1 INNER JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T1.Episode = 'un amor de una vida',False
+621,tvshow,easy,"What is Weekly Rank of TV series with Episode ""A Love of a Lifetime""?","¿Qué es el rango semanal de la serie de televisión con el episodio ""un amor de una vida""?","SELECT Weekly_Rank FROM TV_series WHERE Episode = ""A Love of a Lifetime"";",SELECT Weekly_Rank FROM TV_series WHERE Episode = 'A Love of a Lifetime',SELECT Weekly_Rank FROM TV_series WHERE Episode = 'un amor de una vida',False
+622,tvshow,easy,"What is the weekly rank for the episode ""A Love of a Lifetime""?","¿Cuál es el rango semanal para el episodio ""un amor de una vida""?","SELECT Weekly_Rank FROM TV_series WHERE Episode = ""A Love of a Lifetime"";",SELECT Weekly_Rank FROM TV_series WHERE Episode = 'A Love of a Lifetime',SELECT Weekly_Rank FROM TV_series WHERE Episode = 'un amor de una vida',False
+623,tvshow,medium,"What is the TV Channel of TV series with Episode ""A Love of a Lifetime""? List the TV Channel's series name.","¿Cuál es el canal de televisión de la serie de televisión con episodio ""un amor de toda una vida""? Listar el nombre de la serie del canal de TV.","SELECT T1.series_name FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T2.Episode = ""A Love of a Lifetime"";",SELECT T2.series_name FROM TV_series AS T1 INNER JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T1.Episode = 'A Love of a Lifetime',"SELECT T2.channel, T1.title FROM TV_series AS T1 INNER JOIN TV_Channel AS T2 ON T1.channel = T2.id WHERE T1.episode = 'un amor de toda una vida'",False
+627,tvshow,medium,Find the number of cartoons directed by each of the listed directors.,Encuentre el número de caricaturas dirigidas por cada uno de los directores listados.,"SELECT count(*) ,  Directed_by FROM cartoon GROUP BY Directed_by","SELECT COUNT(*) AS num_cartoons, Directed_by
+FROM Cartoon
+WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti', 'Michael Chang')
+GROUP BY Directed_by","SELECT COUNT(DISTINCT T1.Directed_by) AS Director_count, T1.Directed_by AS Director
+FROM Cartoon AS T1
+GROUP BY T1.Directed_by",False
+633,tvshow,medium,which countries' tv channels are playing some cartoon written by Todd Casey?,¿Qué canales de televisión de los países están jugando un poco de dibujos animados escrito por Todd Casey?,SELECT T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.written_by  =  'Todd Casey',SELECT T2.Country FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T1.Written_by = 'Todd Casey',SELECT T1.Channel FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T1.Written_by = 'Todd Casey',False
+641,tvshow,easy,find id of the tv channels that from the countries where have more than two tv channels.,Encuentre el ID de los canales de televisión que de los países donde tengan más de dos canales de televisión.,SELECT id FROM tv_channel GROUP BY country HAVING count(*)  >  2,SELECT id FROM TV_Channel GROUP BY Country HAVING COUNT(*) > 2,SELECT DISTINCT T1.id FROM TV_Channel AS T1 JOIN TV_Channel AS T2 ON T1.id = T2.id WHERE T1.Country IN (SELECT Country FROM TV_Channel GROUP BY Country HAVING COUNT(*) > 2) ORDER BY T1.id,False
+643,tvshow,hard,find the id of tv channels that do not play any cartoon directed by Ben Jones.,Encuentre la identificación de los canales de TV que no reproducen ningún dibujo animado dirigido por Ben Jones.,SELECT id FROM TV_Channel EXCEPT SELECT channel FROM cartoon WHERE directed_by  =  'Ben Jones',SELECT id FROM TV_Channel WHERE id NOT IN (SELECT Channel FROM Cartoon WHERE Directed_by = 'Ben Jones'),SELECT DISTINCT T1.id FROM Cartoon AS T1 JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T1.Directed_by != 'Ben Jones',False
+644,tvshow,hard,What are the ids of the TV channels that do not have any cartoons directed by Ben Jones?,¿Cuáles son los ID de los canales de televisión que no tienen cartuchas dirigidas por Ben Jones?,SELECT id FROM TV_Channel EXCEPT SELECT channel FROM cartoon WHERE directed_by  =  'Ben Jones',SELECT id FROM TV_Channel WHERE id NOT IN (SELECT Channel FROM Cartoon WHERE Directed_by = 'Ben Jones'),SELECT id FROM TV_Channel WHERE Channel NOT IN (SELECT Channel FROM Cartoon WHERE Directed_by = 'Ben Jones'),False
+645,tvshow,hard,find the package option of the tv channel that do not have any cartoon directed by Ben Jones.,Encuentre la opción de paquete del canal de televisión que no tiene ningún dibujo animado dirigido por Ben Jones.,SELECT package_option FROM TV_Channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE directed_by  =  'Ben Jones'),SELECT Package_Option FROM TV_Channel WHERE id NOT IN (SELECT Channel FROM Cartoon WHERE Directed_by = 'Ben Jones'),SELECT Package_Option FROM TV_Channel WHERE Channel NOT IN (SELECT Channel FROM Cartoon WHERE Directed_by = 'Ben Jones'),False
+657,poker_player,easy,What is the maximum number of final tables made among poker players with earnings less than 200000?,¿Cuál es el número máximo de tablas finales realizadas entre los jugadores de póquer con las ganancias de menos de 200000?,SELECT max(Final_Table_Made) FROM poker_player WHERE Earnings  <  200000,SELECT MAX(Final_Table_Made) FROM poker_player WHERE Earnings < 200000,SELECT MAX(T2.Final_Table_Made) FROM poker_player AS T1 INNER JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T1.Earnings < 200000,False
+667,poker_player,hard,What is the money rank of the tallest poker player?,¿Cuál es el rango de dinero del jugador de póquer más alto?,SELECT T2.Money_Rank FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID ORDER BY T1.Height DESC LIMIT 1,SELECT Money_Rank FROM poker_player WHERE People_ID = ( SELECT People_ID FROM people ORDER BY Height DESC LIMIT 1 ),SELECT Money_Rank FROM poker_player ORDER BY Earnings DESC LIMIT 1,False
+681,poker_player,easy,"Show names of people whose nationality is not ""Russia"".","Mostrar nombres de personas cuya nacionalidad no es ""Rusia"".","SELECT Name FROM people WHERE Nationality != ""Russia""","SELECT Name FROM people WHERE Nationality != ""Russia""",SELECT Name FROM people WHERE Nationality != 'Rusia',False
+698,voter_1,extra,What is the area code in which the most voters voted?,¿Cuál es el código de área en el que votaron la mayoría de los votantes?,SELECT T1.area_code FROM area_code_state AS T1 JOIN votes AS T2 ON T1.state  =  T2.state GROUP BY T1.area_code ORDER BY count(*) DESC LIMIT 1,"SELECT T1.area_code
+FROM AREA_CODE_STATE AS T1
+JOIN VOTES AS T2 ON T1.state = T2.state
+GROUP BY T1.area_code
+ORDER BY COUNT(T2.vote_id) DESC
+LIMIT 1","SELECT area_code
+FROM VOTES
+GROUP BY area_code
+ORDER BY COUNT(*) DESC
+LIMIT 1",False
+710,world_1,medium,Which region is the city Kabul located in?,¿En qué región se encuentra la ciudad de Kabul?,"SELECT Region FROM country AS T1 JOIN city AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Name  =  ""Kabul""",SELECT T2.Region FROM city AS T1 INNER JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T1.Name = 'Kabul',SELECT Region FROM city WHERE Name = 'Kabul',False
+722,world_1,medium,What is the total population and maximum GNP in Asia?,¿Cuál es la población total y el máximo GNP en Asia?,"SELECT sum(Population) ,  max(GNP) FROM country WHERE Continent  =  ""Asia""","SELECT SUM(Population) AS TotalPopulation, MAX(GNP) AS MaxGNP
+FROM country
+WHERE Continent = 'Asia'","SELECT SUM(T1.Population) AS TotalPopulation, MAX(T2.GNP) AS MaxGNP
+FROM country AS T1
+JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode
+WHERE T1.Continent = 'Asia'",False
+738,world_1,medium,How many official languages does Afghanistan have?,¿Cuántos idiomas oficiales tiene Afganistán?,"SELECT COUNT(*) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.Name  =  ""Afghanistan"" AND IsOfficial  =  ""T""",SELECT COUNT(DISTINCT Language) FROM countrylanguage WHERE CountryCode = 'AFG' AND IsOfficial = 'T',SELECT COUNT(DISTINCT Language) FROM countrylanguage WHERE CountryCode = 'AFG',False
+739,world_1,medium,How many official languages are spoken in Afghanistan?,¿Cuántos idiomas oficiales se hablan en Afganistán?,"SELECT COUNT(*) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.Name  =  ""Afghanistan"" AND IsOfficial  =  ""T""",SELECT COUNT(DISTINCT Language) FROM countrylanguage WHERE CountryCode = 'AFG' AND IsOfficial = 'T',SELECT COUNT(DISTINCT T2.Language) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Name = 'Afghanistan',False
+750,world_1,medium,What is the number of distinct continents where Chinese is spoken?,¿Cuál es el número de continentes distintos donde se habla chino?,"SELECT COUNT( DISTINCT Continent) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  ""Chinese""",SELECT COUNT(DISTINCT T1.Continent) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'Chinese',SELECT COUNT(DISTINCT Continent) FROM countrylanguage WHERE Language = 'Chinese',False
+759,world_1,hard,What languages are only used by a single country with a republic government?,¿Qué idiomas solo son utilizados por un solo país con un gobierno de la República?,"SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.GovernmentForm  =  ""Republic"" GROUP BY T2.Language HAVING COUNT(*)  =  1",SELECT T2.Language FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.GovernmentForm = 'Republic' GROUP BY T2.Language HAVING COUNT(T1.Code) = 1,SELECT T1.Language FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.GovernmentForm = 'Republic' AND T2.IsOfficial = 'T' GROUP BY T1.Language HAVING COUNT(T1.Code) = 1,False
+770,world_1,medium,What is the total number of unique official languages spoken in the countries that are founded before 1930?,¿Cuál es el número total de idiomas oficiales únicos que se hablan en los países que se basan antes de 1930?,"SELECT count(DISTINCT T2.Language) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE  IndepYear  <  1930 AND T2.IsOfficial  =  ""T""",SELECT COUNT(DISTINCT T2.Language) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.IndepYear < 1930 AND T2.IsOfficial = 'T',SELECT COUNT(DISTINCT T2.Language) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.IndepYear < 1930,False
+788,world_1,medium,"What are the name, independence year, and surface area of the country with the smallest population?","¿Cuál es el nombre, el año de la independencia y la superficie del país con la población más pequeña?","SELECT Name ,  SurfaceArea ,  IndepYear FROM country ORDER BY Population LIMIT 1","SELECT Name, IndepYear, SurfaceArea FROM country ORDER BY Population ASC LIMIT 1","SELECT T1.Name, T1.IndepYear, T1.SurfaceArea
+FROM country AS T1
+JOIN city AS T2 ON T1.Code = T2.CountryCode
+ORDER BY T2.Population ASC
+LIMIT 1",False
+795,world_1,extra,How many cities in each district have a population that is above the average population across all cities?,¿Cuántas ciudades en cada distrito tienen una población que está por encima de la población promedio en todas las ciudades?,"SELECT count(*) ,  District FROM city WHERE Population  >  (SELECT avg(Population) FROM city) GROUP BY District","SELECT T1.District, COUNT(*) AS CityCount
+FROM city AS T1
+WHERE T1.Population > (SELECT AVG(Population) FROM city)
+GROUP BY T1.District","SELECT COUNT(T1.Name) AS TotalCities, T2.District
+FROM city AS T1
+JOIN country AS T2 ON T1.CountryCode = T2.Code
+WHERE T1.Population > (SELECT AVG(Population) FROM city)
+GROUP BY T2.District",False
+800,world_1,medium,What are the names and areas of countries with the top 5 largest area?,¿Cuáles son los nombres y áreas de los países con el área más grande de los 5 mejores?,"SELECT Name ,  SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5","SELECT Name, SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5","SELECT T1.Name, T1.SurfaceArea
+FROM country AS T1
+JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode
+WHERE T2.IsOfficial = 'T'
+ORDER BY T1.SurfaceArea DESC
+LIMIT 5",False
+802,world_1,medium,What are names of countries with the top 3 largest population?,¿Cuáles son los nombres de los países con la mayor población más grande?,SELECT Name FROM country ORDER BY Population DESC LIMIT 3,SELECT Name FROM country ORDER BY Population DESC LIMIT 3,SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Percentage = ( SELECT MAX(Percentage) FROM countrylanguage ) ORDER BY T1.Population DESC LIMIT 1,False
+814,world_1,hard,Which language is spoken by the largest number of countries?,¿Qué idioma se habla con el mayor número de países?,SELECT LANGUAGE FROM countrylanguage GROUP BY LANGUAGE ORDER BY count(*) DESC LIMIT 1,SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code GROUP BY T1.Language ORDER BY COUNT(T2.Code) DESC LIMIT 1,SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code GROUP BY T1.Language ORDER BY SUM(T2.Population) DESC LIMIT 1,False
+815,world_1,hard,Give the language that is spoken in the most countries.,Dar el lenguaje que se habla en la mayoría de los países.,SELECT LANGUAGE FROM countrylanguage GROUP BY LANGUAGE ORDER BY count(*) DESC LIMIT 1,SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code GROUP BY T1.Language ORDER BY COUNT(*) DESC LIMIT 1,SELECT Language FROM countrylanguage WHERE Percentage = (SELECT MAX(Percentage) FROM countrylanguage),False
+832,orchestra,medium,"What are the maximum and minimum share of performances whose type is not ""Live final"".","¿Cuáles son las acciones máximas y mínimas de las actuaciones cuyo tipo no es ""en vivo final""?","SELECT max(SHARE) ,  min(SHARE) FROM performance WHERE TYPE != ""Live final""","SELECT max(share) ,  min(share) FROM performance WHERE type != ""Live final""","SELECT MAX(Official_ratings_(millions)) AS Max_Official_Ratings, MIN(Official_ratings_(millions)) AS Min_Official_Ratings
+FROM performance
+WHERE Type != 'en vivo final'",False
+833,orchestra,medium,"Return the maximum and minimum shares for performances that do not have the type ""Live final"".","Devuelva las acciones máximas y mínimas para las actuaciones que no tienen el tipo ""Final LIVE"".","SELECT max(SHARE) ,  min(SHARE) FROM performance WHERE TYPE != ""Live final""","SELECT MAX(Share), MIN(Share) FROM performance WHERE Type != 'Live final'","SELECT MAX(Official_ratings_(millions)) AS Max_Official_Ratings, MIN(Official_ratings_(millions)) AS Min_Official_Ratings
+FROM performance
+WHERE Type != 'Final LIVE'",False
+840,orchestra,medium,Show the names of conductors and the orchestras they have conducted.,Muestra los nombres de los conductores y las orquestas que han realizado.,"SELECT T1.Name ,  T2.Orchestra FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID","SELECT conductor.Name, orchestra.Orchestra
+FROM conductor
+JOIN orchestra ON conductor.Conductor_ID = orchestra.Conductor_ID","SELECT conductor.Name, orchestra.Orchestra
+FROM conductor
+JOIN performance ON conductor.Conductor_ID = performance.Conductor_ID
+JOIN orchestra ON performance.Orchestra_ID = orchestra.Orchestra_ID",False
+841,orchestra,medium,What are the names of conductors as well as the corresonding orchestras that they have conducted?,"¿Cuáles son los nombres de los conductores, así como las orquestas corrensas que han realizado?","SELECT T1.Name ,  T2.Orchestra FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID","SELECT conductor.Name, orchestra.Orchestra
+FROM conductor
+JOIN orchestra ON conductor.Conductor_ID = orchestra.Conductor_ID","SELECT conductor.Name, orchestra.Orchestra
+FROM conductor
+JOIN performance ON conductor.Conductor_ID = performance.Conductor_ID
+JOIN orchestra ON performance.Orchestra_ID = orchestra.Orchestra_ID",False
+843,orchestra,medium,What are the names of conductors who have conducted at more than one orchestra?,¿Cuáles son los nombres de los conductores que han realizado en más de una orquesta?,SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID GROUP BY T2.Conductor_ID HAVING COUNT(*)  >  1,SELECT DISTINCT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID = T2.Conductor_ID GROUP BY T1.Name HAVING COUNT(T2.Orchestra_ID) > 1,"SELECT DISTINCT T1.Name
+FROM conductor AS T1
+JOIN performance AS T2 ON T1.Conductor_ID = T2.Conductor_ID
+GROUP BY T1.Name
+HAVING COUNT(DISTINCT T2.Orchestra_ID) > 1",False
+855,orchestra,hard,What are the orchestras that do not have any performances?,¿Cuáles son las orquestas que no tienen actuaciones?,SELECT Orchestra FROM orchestra WHERE Orchestra_ID NOT IN (SELECT Orchestra_ID FROM performance),SELECT Orchestra FROM orchestra WHERE Orchestra_ID NOT IN (SELECT Orchestra_ID FROM performance),SELECT orchestra_id FROM orchestra WHERE orchestra_id NOT IN (SELECT orchestra_id FROM performance),False
+858,orchestra,medium,"Find the number of orchestras whose record format is ""CD"" or ""DVD"".","Encuentre el número de orquestas cuyo formato de registro es ""CD"" o ""DVD"".","SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format  =  ""CD"" OR Major_Record_Format  =  ""DVD""","SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD')",SELECT COUNT(*) FROM performance WHERE Major_Record_Format = 'CD' OR Major_Record_Format = 'DVD',False
+859,orchestra,medium,Count the number of orchestras that have CD or DVD as their record format.,Cuente el número de orquestas que tienen CD o DVD como su formato de registro.,"SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format  =  ""CD"" OR Major_Record_Format  =  ""DVD""","SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD')","SELECT COUNT(*) FROM performance WHERE Major_Record_Format IN ('CD', 'DVD')",False
+861,orchestra,medium,What are years of founding for orchestras that have had more than a single performance?,¿Cuáles son los años de fundación para las orquestas que han tenido más de un solo rendimiento?,SELECT Year_of_Founded FROM orchestra AS T1 JOIN performance AS T2 ON T1.Orchestra_ID  =  T2.Orchestra_ID GROUP BY T2.Orchestra_ID HAVING COUNT(*)  >  1,SELECT Year_of_Founded FROM orchestra WHERE Orchestra_ID IN (SELECT Orchestra_ID FROM performance GROUP BY Orchestra_ID HAVING COUNT(*) > 1),SELECT YEAR_of_Founded FROM orchestra WHERE Major_Record_Format = 'CD' GROUP BY YEAR_of_Founded HAVING COUNT(*) > 1,False
+862,network_1,easy,How many high schoolers are there?,¿Cuántos estudiantes de secundaria hay?,SELECT count(*) FROM Highschooler,SELECT count(*) FROM Highschooler,SELECT COUNT(*) FROM Highschooler WHERE grade = 9,False
+863,network_1,easy,Count the number of high schoolers.,Cuenta el número de estudiantes de secundaria.,SELECT count(*) FROM Highschooler,SELECT count(*) FROM Highschooler,SELECT COUNT(*) FROM Highschooler WHERE grade = 9,False
+864,network_1,medium,Show the names and grades of each high schooler.,Muestra los nombres y calificaciones de cada estudiante de secundaria.,"SELECT name ,  grade FROM Highschooler","SELECT name, grade FROM Highschooler","SELECT H.name, H.grade FROM Highschooler H WHERE H.grade = 9",False
+869,network_1,easy,Return the grade for the high schooler named Kyle.,Devuelva el grado para el secundario llamado Kyle.,"SELECT grade FROM Highschooler WHERE name  =  ""Kyle""",SELECT grade FROM Highschooler WHERE name = 'Kyle',SELECT T2.grade FROM Highschooler AS T1 INNER JOIN Likes AS T2 ON T1.ID = T2.liked_id WHERE T1.name = 'Kyle',False
+870,network_1,easy,Show the names of all high schoolers in grade 10.,Muestra los nombres de todos los estudiantes de secundaria en el grado 10.,SELECT name FROM Highschooler WHERE grade  =  10,SELECT name FROM Highschooler WHERE grade = 10,SELECT T1.name FROM Highschooler AS T1 INNER JOIN Likes AS T2 ON T1.ID = T2.liked_id WHERE T1.grade = 10,False
+871,network_1,easy,What are the names of all high schoolers in grade 10?,¿Cuáles son los nombres de todos los estudiantes de secundaria en el grado 10?,SELECT name FROM Highschooler WHERE grade  =  10,SELECT name FROM Highschooler WHERE grade = 10,SELECT T1.name FROM Highschooler AS T1 INNER JOIN Likes AS T2 ON T1.ID = T2.liked_id WHERE T1.grade = 10,False
+872,network_1,easy,Show the ID of the high schooler named Kyle.,Muestra la identificación del alijo alto llamado Kyle.,"SELECT ID FROM Highschooler WHERE name  =  ""Kyle""",SELECT ID FROM Highschooler WHERE name = 'Kyle',SELECT T1.ID FROM Highschooler AS T1 INNER JOIN Likes AS T2 ON T1.ID = T2.liked_id WHERE T1.name = 'Kyle' AND T2.liked_id = 1510,False
+879,network_1,hard,Return the grade that has the greatest number of high schoolers.,Devuelva el grado que tiene el mayor número de estudiantes de secundaria.,SELECT grade FROM Highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1,SELECT grade FROM Highschooler GROUP BY grade ORDER BY COUNT(*) DESC LIMIT 1,"SELECT grade FROM Highschooler WHERE ID IN (SELECT student_id FROM Friend WHERE friend_id IN (SELECT ID FROM Highschooler WHERE grade = 9))
+GROUP BY grade
+ORDER BY COUNT(*) DESC LIMIT 1",False
+881,network_1,easy,Which grades have 4 or more high schoolers?,¿Qué calificaciones tienen 4 o más educación secundaria?,SELECT grade FROM Highschooler GROUP BY grade HAVING count(*)  >=  4,SELECT grade FROM Highschooler GROUP BY grade HAVING COUNT(*) >= 4,SELECT DISTINCT T1.grade FROM Highschooler AS T1 JOIN Likes AS T2 ON T1.ID = T2.liked_id GROUP BY T1.grade HAVING COUNT(*) >= 4,False
+882,network_1,medium,Show the student IDs and numbers of friends corresponding to each.,Muestre las identificaciones de los estudiantes y los números de amigos correspondientes a cada uno.,"SELECT student_id ,  count(*) FROM Friend GROUP BY student_id","SELECT student_id, COUNT(*) AS num_friends
+FROM Friend
+GROUP BY student_id","SELECT T1.ID, COUNT(T2.friend_id) AS num_friends
+FROM Highschooler AS T1
+LEFT JOIN Friend AS T2 ON T1.ID = T2.student_id
+GROUP BY T1.ID",False
+886,network_1,extra,What is the name of the high schooler who has the greatest number of friends?,¿Cuál es el nombre de la escuela secundaria que tiene el mayor número de amigos?,SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1,SELECT T1.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.ID = T2.student_id GROUP BY T1.ID ORDER BY COUNT(*) DESC LIMIT 1,SELECT T2.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.ID = T2.student_id GROUP BY T2.name ORDER BY COUNT(*) DESC LIMIT 1,False
+887,network_1,extra,Return the name of the high school student with the most friends.,Devuelve el nombre del estudiante de secundaria con la mayoría de los amigos.,SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1,SELECT T1.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.ID = T2.student_id GROUP BY T1.ID ORDER BY COUNT(T2.student_id) DESC LIMIT 1,"SELECT T2.name
+FROM Highschooler AS T1
+JOIN Friend AS T2 ON T1.ID = T2.student_id
+GROUP BY T1.name
+ORDER BY COUNT(*) DESC
+LIMIT 1",False
+889,network_1,medium,What are the names of high schoolers who have 3 or more friends?,¿Cuáles son los nombres de los estudiantes de secundaria que tienen 3 o más amigos?,SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id HAVING count(*)  >=  3,SELECT T1.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.ID = T2.student_id GROUP BY T1.ID HAVING COUNT(T2.student_id) >= 3,SELECT T1.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.ID = T2.student_id GROUP BY T1.name HAVING COUNT(*) >= 3,False
+899,network_1,hard,What are the ids of students who both have friends and are liked?,¿Cuáles son los ID de los estudiantes que ambos tienen amigos y les gusta?,SELECT student_id FROM Friend INTERSECT SELECT liked_id FROM Likes,SELECT DISTINCT T1.student_id FROM Friend AS T1 JOIN Likes AS T2 ON T1.student_id = T2.liked_id WHERE T1.student_id IN (SELECT student_id FROM Friend) AND T1.student_id IN (SELECT liked_id FROM Likes),SELECT DISTINCT T1.ID FROM Highschooler AS T1 INNER JOIN Friend AS T2 ON T1.ID = T2.student_id INNER JOIN Likes AS T3 ON T2.friend_id = T3.liked_id,False
+918,dog_kennels,hard,Which states have both owners and professionals living there?,¿Qué estados tienen tanto propietarios y profesionales que viven allí?,SELECT state FROM Owners INTERSECT SELECT state FROM Professionals,SELECT DISTINCT T1.state FROM Owners AS T1 JOIN Professionals AS T2 ON T1.state = T2.state,SELECT DISTINCT T2.state FROM Owners AS T1 JOIN Professionals AS T2 ON T1.city = T2.city,False
+926,dog_kennels,hard,Which first names are used for professionals or owners but are not used as dog names?,"¿Qué nombres se utilizan para profesionales o propietarios, pero no se utilizan como nombres de perros?",SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,"SELECT DISTINCT T1.first_name FROM Professionals AS T1
+WHERE T1.first_name NOT IN (SELECT name FROM Dogs)
+UNION
+SELECT DISTINCT T2.first_name FROM Owners AS T2
+WHERE T2.first_name NOT IN (SELECT name FROM Dogs)","SELECT DISTINCT T1.first_name, T1.last_name FROM Professionals AS T1 EXCEPT SELECT DISTINCT T2.first_name, T2.last_name FROM Dogs AS T2",False
+927,dog_kennels,hard,Find the first names that are used for professionals or owners but are not used as dog names.,"Encuentre los nombres que se utilizan para profesionales o propietarios, pero no se usan como nombres de perros.",SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs,"SELECT DISTINCT T1.first_name FROM Professionals AS T1
+WHERE T1.first_name NOT IN (SELECT name FROM Dogs)
+UNION
+SELECT DISTINCT T2.first_name FROM Owners AS T2
+WHERE T2.first_name NOT IN (SELECT name FROM Dogs)","SELECT DISTINCT T1.first_name, T1.last_name FROM Professionals AS T1 EXCEPT SELECT DISTINCT T2.first_name, T2.last_name FROM Dogs AS T2",False
+930,dog_kennels,extra,"Which owner owns the most dogs? List the owner id, first name and last name.","¿Qué dueño posee la mayoría de los perros? Enumere la identificación del propietario, nombre y apellido.","SELECT T1.owner_id ,  T2.first_name ,  T2.last_name FROM Dogs AS T1 JOIN Owners AS T2 ON T1.owner_id  =  T2.owner_id GROUP BY T1.owner_id ORDER BY count(*) DESC LIMIT 1","SELECT T1.owner_id, T1.first_name, T1.last_name
+FROM Owners AS T1
+JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id
+GROUP BY T1.owner_id, T1.first_name, T1.last_name
+ORDER BY COUNT(*) DESC
+LIMIT 1","SELECT T1.owner_id, T1.first_name, T1.last_name
+FROM Dogs AS T1
+GROUP BY T1.owner_id
+ORDER BY COUNT(*) DESC
+LIMIT 1",False
+932,dog_kennels,medium,"Which professionals have done at least two treatments? List the professional's id, role, and first name.","¿Qué profesionales han hecho al menos dos tratamientos? Enumere la identificación, el papel y el nombre del profesional.","SELECT T1.professional_id ,  T1.role_code ,  T1.first_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id GROUP BY T1.professional_id HAVING count(*)  >=  2","SELECT T1.professional_id, T1.role_code, T1.first_name
+FROM Professionals AS T1
+JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id
+GROUP BY T1.professional_id, T1.role_code, T1.first_name
+HAVING COUNT(*) >= 2","SELECT T1.professional_id, T1.role_code, T1.first_name, T1.last_name
+FROM Professionals AS T1
+JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id
+GROUP BY T1.professional_id, T1.role_code, T1.first_name, T1.last_name
+HAVING COUNT(T2.treatment_id) >= 2",False
+933,dog_kennels,medium,"What are the id, role, and first name of the professionals who have performed two or more treatments?","¿Cuál es la identificación, el papel y el nombre de los profesionales que han realizado dos o más tratamientos?","SELECT T1.professional_id ,  T1.role_code ,  T1.first_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id GROUP BY T1.professional_id HAVING count(*)  >=  2","SELECT professional_id ,  role_code ,  first_name FROM Professionals WHERE professional_id IN ( SELECT professional_id FROM Treatments GROUP BY professional_id HAVING COUNT(*) >= 2 )","SELECT T1.professional_id, T1.role_code, T1.first_name, T1.last_name
+FROM Professionals AS T1
+JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id
+GROUP BY T1.professional_id, T1.role_code, T1.first_name, T1.last_name
+HAVING COUNT(*) >= 2",False
+938,dog_kennels,extra,What is the description of the treatment type that costs the least money in total?,¿Cuál es la descripción del tipo de tratamiento que cuesta al menos dinero en total?,SELECT T1.treatment_type_description FROM Treatment_types AS T1 JOIN Treatments AS T2 ON T1.treatment_type_code  =  T2.treatment_type_code GROUP BY T1.treatment_type_code ORDER BY sum(cost_of_treatment) ASC LIMIT 1,SELECT T2.treatment_type_description FROM Treatments AS T1 INNER JOIN Treatment_Types AS T2 ON T1.treatment_type_code = T2.treatment_type_code ORDER BY T1.cost_of_treatment ASC LIMIT 1,SELECT T2.treatment_type_description FROM Treatments AS T1 INNER JOIN Treatment_Types AS T2 ON T1.treatment_type_code = T2.treatment_type_code WHERE T1.cost_of_treatment >= ( SELECT SUM(cost_of_treatment) FROM Treatments ),False
+941,dog_kennels,extra,Find the owner id and zip code of the owner who spent the most money in total for his or her dogs.,Encuentre la identificación del propietario y el código postal del propietario que gastó más dinero en total para sus perros.,"SELECT T1.owner_id ,  T1.zip_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id JOIN Treatments AS T3 ON T2.dog_id  =  T3.dog_id GROUP BY T1.owner_id ORDER BY sum(T3.cost_of_treatment) DESC LIMIT 1","SELECT T1.owner_id, T1.zip_code
+FROM Owners AS T1
+JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id
+JOIN Treatments AS T3 ON T2.dog_id = T3.dog_id
+GROUP BY T1.owner_id, T1.zip_code
+ORDER BY SUM(T3.cost_of_treatment) DESC
+LIMIT 1","SELECT T1.owner_id, T1.zip_code
+FROM Owners AS T1
+JOIN Treatments AS T2 ON T1.owner_id = T2.owner_id
+GROUP BY T1.owner_id, T1.zip_code
+ORDER BY SUM(T2.cost_of_treatment) DESC
+LIMIT 1",False
+943,dog_kennels,medium,Find the id and cell phone of the professionals who operate two or more types of treatments.,Encuentre la identificación y el teléfono celular de los profesionales que operan dos o más tipos de tratamientos.,"SELECT T1.professional_id ,  T1.cell_number FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id GROUP BY T1.professional_id HAVING count(*)  >=  2","SELECT professional_id ,  cell_number FROM Professionals WHERE professional_id IN ( SELECT professional_id FROM Treatments GROUP BY professional_id HAVING COUNT(*) >= 2 )","SELECT professional_id, cell_number 
+FROM Professionals 
+WHERE professional_id IN (
+    SELECT professional_id 
+    FROM Treatments 
+    GROUP BY professional_id 
+    HAVING COUNT(DISTINCT treatment_type_code) >= 2
+)",False
+948,dog_kennels,medium,List the cost of each treatment and the corresponding treatment type description.,Enumere el costo de cada tratamiento y la descripción del tipo de tratamiento correspondiente.,"SELECT T1.cost_of_treatment ,  T2.treatment_type_description FROM Treatments AS T1 JOIN treatment_types AS T2 ON T1.treatment_type_code  =  T2.treatment_type_code","SELECT T2.treatment_type_description, T1.cost_of_treatment FROM Treatments AS T1 INNER JOIN Treatment_Types AS T2 ON T1.treatment_type_code = T2.treatment_type_code","SELECT T2.cost_of_treatment, T1.treatment_type_description FROM Treatments AS T1 INNER JOIN Treatment_Types AS T2 ON T1.treatment_type_code = T2.treatment_type_code",False
+952,dog_kennels,medium,List pairs of the owner's first name and the dogs's name.,Lista de pares del nombre del propietario y el nombre del perros.,"SELECT T1.first_name ,  T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id","SELECT T1.first_name ,  T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id","SELECT T1.first_name, T1.last_name, T2.name FROM Owners AS T1 INNER JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id",False
+953,dog_kennels,medium,What are each owner's first name and their dogs's name?,¿Cuál es el nombre de cada propietario y el nombre de su perro?,"SELECT T1.first_name ,  T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id","SELECT T1.first_name, T2.name FROM Owners AS T1 INNER JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id","SELECT T1.first_name, T1.last_name, T2.name FROM Owners AS T1 INNER JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id",False
+958,dog_kennels,medium,What are the arriving date and the departing date of the dogs who have gone through a treatment?,¿Cuál es la fecha de llegada y la fecha de salida de los perros que han pasado por un tratamiento?,"SELECT DISTINCT T1.date_arrived ,  T1.date_departed FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id  =  T2.dog_id","SELECT date_arrived, date_departed FROM Dogs WHERE dog_id IN (SELECT dog_id FROM Treatments)","SELECT T1.date_arrived, T1.date_departed FROM Dogs AS T1 INNER JOIN Treatments AS T2 ON T1.dog_id = T2.dog_id",False
+973,dog_kennels,medium,"Return the first name, last name and email of the owners living in a state whose name contains the substring 'North'.","Devuelva el nombre, apellido y correo electrónico de los propietarios que viven en un estado cuyo nombre contiene la subcadena 'norte'.","SELECT first_name ,  last_name ,  email_address FROM Owners WHERE state LIKE '%North%'","SELECT first_name, last_name, email_address FROM Owners WHERE state LIKE '%North%'","SELECT first_name, last_name, email_address 
+FROM Owners 
+WHERE state LIKE '%norte%'",True
+977,dog_kennels,medium,Show me the cost of the most recently performed treatment.,Muéstrame el costo del tratamiento realizado más recientemente.,SELECT cost_of_treatment FROM Treatments ORDER BY date_of_treatment DESC LIMIT 1,SELECT cost_of_treatment FROM Treatments ORDER BY date_of_treatment DESC LIMIT 1,SELECT MAX(cost_of_treatment) FROM Treatments,False
+991,dog_kennels,medium,List each charge type and its amount.,Enumere cada tipo de carga y su cantidad.,"SELECT charge_type ,  charge_amount FROM Charges","SELECT charge_type ,  charge_amount FROM Charges","SELECT charge_type ,  COUNT(charge_id) FROM Charges GROUP BY charge_type",False
+1001,singer,easy,What is the count of singers?,¿Cuál es el conde de los cantantes?,SELECT count(*) FROM singer,SELECT count(*) FROM singer,SELECT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID WHERE T2.Highest_Position = 1,False
+1027,singer,hard,What is the sname of every sing that does not have any song?,¿Cuál es el sonido de cada canto que no tiene ninguna canción?,SELECT Name FROM singer WHERE Singer_ID NOT IN (SELECT Singer_ID FROM song),SELECT name FROM singer WHERE singer_id NOT IN (SELECT singer_id FROM song),"SELECT T1.Song_ID, T1.Title, T1.Sales
+FROM song AS T1
+LEFT JOIN singer AS T2 ON T1.Singer_ID = T2.Singer_ID
+WHERE T2.Singer_ID IS NULL",False
